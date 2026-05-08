@@ -13,8 +13,8 @@
 % This is where the document title and author are set. Other details for the title page are set later
 % Note that if/when you edit these you may need to 'Recompile from scratch' to get the changes to display in the PDF. (In Overleaf, select the down arrow to the right of the 'Recompile' button)
 \begin{filecontents*}{\jobname.xmpdata}
-  \Title{BEng and MSc final dissertation \LaTeX\ template EEE} 
-  \Author{123456} % should be student number rather than name to help with annoymous marking
+  \Title{Analysis and Assessment of AMD’s Instinct MI300X Accelerator in the Changing AI Semiconductor Market in Terms of Commercial Technology Development} 
+  \Author{11061232} % should be student number rather than name to help with annoymous marking
   \Language{en-GB}
   \Copyrighted{True}
   % More meta-data fielda can be added here if wanted, see https://ctan.org/pkg/pdfx?lang=en for fields
@@ -48,6 +48,10 @@
 \usepackage{subcaption}            % for multiple sub-figures in a single float
 \usepackage{siunitx}               % add SI units
 % Add your packages here
+\usepackage{pgf-pie}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{enumitem}
 
 
 % Custom commands
@@ -81,7 +85,7 @@
 % Automatically counts the words present and makes a \mywordcount variable. This is used later to automatically add the word count (which can be overridden if wanted)
 % See https://www.overleaf.com/learn/how-to/Is_there_a_way_to_run_a_word_count_that_doesn%27t_include_LaTeX_commands%3F for info on what words are counted and how to control this. Any changes to what's counted need to be made in uom_thesis_casson.cls, in the \newcommand{\quickwordcount} command. The default doesn't count words in headings, captions, or references and so you may get slightly different numbers if use a different word count tool
 % This can be a bit fragile. If it doesn't work, there's an option later on to just type in a numer
-\quickwordcount{\currfilebase} % run word count. This just counts the words. Is displayed with the \wordcount command later
+%\quickwordcount{\currfilebase} % run word count. This just counts the words. Is displayed with the \wordcount command later
 
 
 
@@ -95,30 +99,42 @@
 \makeatother
 
 % Set the below yourself
-\course{Advanced Control and Systems Engineering}  % "Master of Science in" or "Bachelor of Engineering in "
+\course{Electrical and Electronic Engineering}  % "Master of Science in" or "Bachelor of Engineering in "
                                                    % is added automatically
                                                    % Our BEng courses are: Electrical and Electronic Engineering, Electrical Engineering, and Mechatronic Engineering
                                                    % Our MSc courses are: Advanced Control and Systems Engineering, Advanced Control and Systems Engineering with Extended Research, Communications and Signal Processing, Communications and Signal Processing with Extended Research, Electrical Power Systems Engineering, Advanced Electrical Power Systems Engineering, Renewable Energy and Clean Technology, Renewable Energy and Clean Technology with Extended Research, Robotics, Robotics with Extended Research
 \faculty{Science and Engineering}                  % "Faculty of" is added automatically
 \school{School of Engineering} % "School of" not added automatically (as if in AMBS, School comes at the end rather than the start), so enter full name of School here
-\submitdate{2025}                                  % regulations ask only for the year, not month
-\wordcount{\mywordcount}		                   % use \wordcount{} to set the count. Can just type in a number (e.g. \wordcount{1000}	if don't want to use the automatic count.) This is automatically displayed after the table of contents. 
+\submitdate{2026}                                  % regulations ask only for the year, not month
+\wordcount{\mywordcount}
+\scope{Global}
+\challenge{Sustainable AI and data-centre infrastructure}		                   % use \wordcount{} to set the count. Can just type in a number (e.g. \wordcount{1000}	if don't want to use the automatic count.) This is automatically displayed after the table of contents. 
 \maketitle
 
 
-
+\pagenumbering{roman}
 %%%%%%%%%%%%%%%%%% LISTS OF CONTENT %%%%%%%%%%%%%%%%%%
 \uomtoc
+\uomlof
+\uomlot
+\begin{uomterms}
+\textbf{AI} & Artificial Intelligence \\
+\textbf{AMD} & Advanced Micro Devices, Inc. \\
+\textbf{BMC} & Business Model Canvas \\
+\textbf{CDNA} & Compute DNA, AMD's data-centre GPU architecture \\
+\textbf{CPU} & Central Processing Unit \\
+\textbf{CUDA} & Compute Unified Device Architecture \\
+\textbf{GPU} & Graphics Processing Unit \\
+\textbf{HBM} & High Bandwidth Memory \\
+\textbf{HPC} & High-Performance Computing \\
+\textbf{IP} & Intellectual Property \\
+\textbf{LCA} & Life Cycle Assessment \\
+\textbf{ROCm} & Radeon Open Compute \\
+\textbf{TBL} & Triple Bottom Line \\
+\textbf{TRL} & Technology Readiness Level \\
+\end{uomterms}
 % other lists are not required, but can include \uomlof and \uomlot if really want to
 
-
-%%%%%%%%%%%%%%%%%% ABSTRACT %%%%%%%%%%%%%%%%%%
-\begin{abstract} % put abstract here.
-  This is abstract text. 
-  
-  \lipsum[1-2]
-\end{abstract}%
-\clearpage
 
 
 
@@ -131,205 +147,595 @@
 \uomcopyrightstatement
 
 
-
-%%%%%%%%%%%%%%%%%% ACKNOWLEDGEMENTS %%%%%%%%%%%%%%%%%%
-\begin{uomacknowledgements}
-Acknowledgments go here.
-\end{uomacknowledgements}
-
-
-
+\pagenumbering{arabic}
 %%%%%%%%%%%%%%%%%% Start content %%%%%%%%%%%%%%%%%%
 \uomstartmainbody % Don't delete. used to flag to the hyperlinks in the PDF that the main content is  starting
 
 
 
 %%%%%%%%%%%%%%%%%% INTRODUCTION %%%%%%%%%%%%%%%%%%
-\section{Introduction} % can use \input{} or \include{} for each section to draw content from other files rather than having everything in one big file
-  
-  \lipsum[1-5] % generate dummy text for here
+\section{Introduction}
 
-  \subsection{Background and motivation}
-  \lipsum[1-2]
-  
-  \subsection{Aims and objectives}
-  \lipsum[6-7].
-  
-  \subsection{Report structure}
-  \lipsum[8]
+The semiconductor industry is undergoing rapid change as artificial
+intelligence (AI), high-performance computing (HPC), and data-centre
+expansion increase demand for advanced processing hardware. This has
+created a changing engineering business environment in which semiconductor
+companies must commercialise products that are technically competitive,
+economically viable, and aligned with wider sustainability expectations
+\cite{iea_energy_ai_2025, amd_2024_annual_report}.
 
+Advanced Micro Devices, Inc. (AMD) is a global semiconductor company
+operating across CPUs, GPUs, adaptive computing, embedded systems, and
+data-centre acceleration. Within this market, AMD competes in sectors where
+engineering performance, software ecosystems, manufacturing capacity,
+supply-chain resilience, and sustainability commitments all influence
+commercial success \cite{amd_2024_annual_report,
+amd_corporate_responsibility_2024_25}. These factors make AMD a suitable
+organisation for analysing commercial technology development in a real
+engineering business context.
+
+This report focuses specifically on the AMD Instinct MI300X accelerator,
+a commercialised data-centre accelerator designed for generative AI and
+HPC workloads \cite{amd_mi300x_product, amd_mi300x_datasheet}. The MI300X
+provides a focused case study because it combines advanced semiconductor
+engineering, high technology readiness, intellectual property, software
+ecosystem dependence, supply-chain complexity, and strong market
+competition. It is also linked to the global challenge of developing
+sustainable digital infrastructure, since AI hardware can support
+scientific, industrial, and commercial innovation while increasing pressure
+on data-centre energy use, semiconductor manufacturing resources, and
+end-of-life management \cite{iea_energy_ai_2025,
+kuo2022nanoscale_semiconductor_lca,
+he2024circular_economy_electronics}.
+
+The aim of this report is to assess the AMD Instinct MI300X accelerator as
+a commercial technology in the changing AI semiconductor market, with
+particular attention to its business model, stakeholders, sustainability
+impacts, risks, and contribution to sustainable digital infrastructure.
+
+\subsection{Individual Background and Organisation Selection}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{AMD_Venn_Diagram.pdf}
+    \caption[Venn-diagram]{Venn-type diagram showing the selection of AMD based on
+    academic background, industry interest, future employment, and
+    geographic scope.}
+    \label{fig:venn-amd-selection}
+\end{figure}
+
+The selection of AMD was informed by the author's academic background,
+engineering interests, upcoming employment, and the availability of
+reliable public information. As shown in Figure~\ref{fig:venn-amd-selection},
+the chosen organisation sits at the intersection of electronic engineering,
+semiconductor technology, AI and HPC hardware, and future employability.
+This makes AMD relevant not only as a case study for commercial technology
+development, but also as an organisation through which engineering decisions
+can be connected to business strategy, sustainability, risk, and responsible
+innovation.
+
+The specific product selected for analysis is the AMD Instinct MI300X
+accelerator. This product was chosen because it is already commercialised,
+has a high technology readiness level, and operates in a strategically
+important market where technical performance must be balanced against
+commercial, environmental, and social considerations.
 
 %%%%%%%%%%%%%%%%%% LITERATURE REVIEW %%%%%%%%%%%%%%%%%%
-\section{Literature review}
+\section{Literature Review}
 
-  \subsection{Introduction}
-    \lipsum[1] 
-  
-  \subsection{Example display items}
-    This is an example of providing a cross-reference to \autoref{sec:methods}. Similarly, this is an example cross-reference to a sub-subsection, \autoref{sec:content}.
-    
-    This is an example of adding references \cite{ref:jCAS09,ref:jCAS09a,ref:jCAS10}. If you want the author name, or similar, you can use: \citeauthor*{ref:jCAS09} in \citeyear{ref:jCAS09} introduced a really good idea. (This is for when you primarily use numbered citations, but occasionally need an author's name. If using author names as the reference everywhere, change style=ieee in the biblatex setup above to whatever reference style you want, and then just use the cite command.)
+\subsection{Changing Business Environment in AI Semiconductors}
 
-    For adding \emph{emphasis} use the emph command. In general, try to avoid texttt, textit, textbf and similar commands --- these don't tell the document \emph{why} the style is being changed, and this information is needed for screen readers. In contrast, emph gives meaning to the change in format. By default it uses italics, but you can change the style if you want to. 
-    
-    Here are two example tables. \autoref{table:example_tabularx} is an example using tabularx to fix the size of the table to be the same width as the page, with columns that auto-wrap if the text is too long. \autoref{table:example_tabular} is an example using tabular where the width of the table is set by its contents. It may go beyond the width of the page.
-    \begin{table}
-      \centering
-      \caption[Short caption for list of tables]{Example table. Full caption goes here. Often a short caption in [] is used as well as the main caption to keep the list of figures tidy; it gets messy if there are long captions going over more than one line.}
-      \label{table:example_tabularx}
-      \begin{tabularx}{\linewidth}{ZZZZZ}
-        \toprule
-        \multirow{2}{*}{Participant} & \multicolumn{2}{c}{Number / \%} & \multicolumn{2}{c}{Duration / \%} \\
-                                     & Prime dresses & Non-prime dresses & Prime dresses & Non-prime dresses \\
-	  \otoprule
-        1  & 33.33 & 33.91 & 20.83 & 18.42 \\
-        2  & 13.04 & 17.50 & 04.93 & 07.62 \\
-        3  & 22.73 & 20.10 & 13.00 & 08.20 \\
-        4  & 31.34 & 21.88 & 10.57 & 11.09 \\
-        5  & 08.47 & 19.32 & 03.04 & 09.73 \\
-        \hline
-        Mean & 16.4 & 16.5 & 07.8 & 07.5 \\
-        Standard deviation & 09.7 & 06.6 & 05.4 & 03.3 \\
-        \bottomrule
-      \end{tabularx}
-    \end{table}
+The commercial environment for semiconductor companies is being reshaped
+by the growth of artificial intelligence (AI), high-performance computing
+(HPC), and data-centre infrastructure. These markets require specialised
+accelerators that can process large parallel workloads more efficiently
+than general-purpose computing systems. As a result, commercial success in
+the semiconductor sector is increasingly linked to data-centre performance,
+software ecosystem maturity, supply-chain capacity, and customer adoption
+rather than hardware performance alone. This shift is reflected in AMD's
+2024 results, where Data Center segment revenue increased from
+\$6.5~billion in 2023 to \$12.6~billion in 2024, driven mainly by higher
+sales of AMD Instinct GPUs and AMD EPYC CPUs
+\cite{amd_2024_annual_report}.
 
-    \begin{table}
-      \centering
-      \caption[Short caption for list of tables]{Example table. Full caption goes here. Often a short caption in [] is used as well as the main caption to keep the list of figures tidy; it gets messy if there are long captions going over more than one line.}
-      \label{table:example_tabular}
-      \begin{tabular}{ccccc}
-        \toprule
-        \multirow{2}{*}{Participant} & \multicolumn{2}{c}{Number / \%} & \multicolumn{2}{c}{Duration / \%} \\
-                                     & Prime dresses & Non-prime dresses & Prime dresses & Non-prime dresses \\
-	  \otoprule
-        1  & 33.33 & 33.91 & 20.83 & 18.42 \\
-        2  & 13.04 & 17.50 & 04.93 & 07.62 \\
-        3  & 22.73 & 20.10 & 13.00 & 08.20 \\
-        4  & 31.34 & 21.88 & 10.57 & 11.09 \\
-        5  & 08.47 & 19.32 & 03.04 & 09.73 \\
-        \hline
-        Mean & 16.4 & 16.5 & 07.8 & 07.5 \\
-        Standard deviation & 09.7 & 06.6 & 05.4 & 03.3 \\
-        \bottomrule
-      \end{tabular}
-    \end{table}
-  
-    This is an example equation in text \(2\sin{\omega t}\). Below is an example of a displayed equation. See \autoref{equ:example} for info.
-    \begin{equation}
-        a^{2} + b^{2} = c^{2} \label{equ:example}
-    \end{equation}
+The growth of AI computing also creates infrastructure and sustainability
+pressures. The International Energy Agency estimates that data centres
+accounted for around 415~TWh of electricity consumption in 2024, or around
+1.5\% of global electricity consumption. In its Base Case, this is projected
+to rise to around 945~TWh by 2030, as shown in
+Figure~\ref{fig:iea-data-centre-energy} \cite{iea_energy_ai_2025}.
+This indicates that accelerator efficiency is not only a technical design
+criterion, but also a commercial and environmental issue for firms
+developing AI hardware.
 
-    Note that numbers are displayed differently in the text depending on how they are entered. Compare for example 123456 vs.\ \(123456\) vs.\ \num{123456}. Entering numbers directly, such as 1955, should be used for \emph{text mode} numbers. That is, those representing text (dates, page numbers, and similar). Numbers representing maths, or variables or similar, should be entered inside \textbackslash( \textbackslash) or \lstinline{\num} so they are typeset in the same way as they appear in an equation. (This requires a bit of discipline, but helps ensure consistent use of number styles throughout.) \lstinline{\num} is provided by the \lstinline{siunitx} package. The display it provides can be customised if wanted. Documentation is at \url{https://texdoc.org/serve/siunitx/0}.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{IEA_Data_Centre_Energy.pdf}
+    \caption{Projected growth in global data-centre electricity
+    consumption based on the IEA Base Case
+    \cite{iea_energy_ai_2025}.}
+    \label{fig:iea-data-centre-energy}
+\end{figure}
 
-    This is an example of a quote in text \textcquote{ref:jCAS10}{The electroencephalogram (EEG) is a classic noninvasive method for measuring a person's brainwaves}. Below is an example of a displayed quote. Both are using the csquotes package.
-    \begin{displaycquote}{ref:jCAS10}
-      Electrodes are placed on the scalp to detect the microvolt-sized signals that result from synchronized neuronal activity within the brain.
-    \end{displaycquote}
+\subsection{Commercialisation and Business Model Relevance}
 
-    This is an example figure. See \autoref{fig:uom_logo} for more details. Alternatively, can put multiple figures into a subfigure environment, for example \autoref{fig:uom_logo_in_subfig}, or \autoref{fig:subfig_b} to cite a particular sub-figure.
-    \begin{figure}
-      \centering
-      \includegraphics[alt={Put short description for screen readers here},width=0.3\textwidth,keepaspectratio=true]{uom_logo.pdf}
-      \caption[Short caption for list of figures]{Example figure. Full caption goes here. Often a short caption in [] is used as well as the main caption to keep the list of figures tidy; it gets messy if there are long captions going over more than one line.}
-      \label{fig:uom_logo}
-    \end{figure} 
+Technology commercialisation involves more than bringing an invention to
+market. A commercially successful engineering product must offer a clear
+value proposition, address identifiable customer needs, operate within a
+viable supply chain, and generate revenue through an appropriate business
+model. The Business Model Canvas is useful in this context because it links
+a technology's value proposition to customer segments, channels, key
+partners, cost structures, and revenue streams
+\cite{osterwalder2010business_model_generation}. For AI accelerators such
+as the AMD Instinct MI300X, this means that commercial value depends not
+only on chip architecture, but also on platform integration, software
+support, customer relationships, and the ability to compete with established
+AI accelerator ecosystems.
 
-    \begin{figure}
-      \centering
-      \begin{subfigure}{0.3\linewidth}
-        \includegraphics[alt={Put short description for screen readers here},width=\textwidth,keepaspectratio=true]{uom_logo.pdf}
-        \caption{}
-        \label{fig:subfig_a}
-      \end{subfigure}
-      \begin{subfigure}{0.3\linewidth}
-        \includegraphics[alt={Put short description for screen readers here},width=\textwidth,keepaspectratio=true]{uom_logo.pdf}
-        \caption{}
-        \label{fig:subfig_b}
-      \end{subfigure}
-      \begin{subfigure}{0.3\linewidth}
-        \includegraphics[alt={Put short description for screen readers here},width=\textwidth,keepaspectratio=true]{uom_logo.pdf}
-        \caption{}
-        \label{fig:subfig_c}
-     \end{subfigure}
-     \caption{Three copies of the University logo. (a) Copy one. (b) Copy two. (c) Copy three.}
-     \label{fig:uom_logo_in_subfig}
-    \end{figure}
+AMD positions the Instinct MI300X as a data-centre accelerator for
+generative AI and HPC workloads \cite{amd_mi300x_product}. Its technical
+positioning is supported by features such as 192~GB of HBM3 memory and
+5.3~TB/s of peak local memory bandwidth, which are relevant to
+memory-intensive AI and HPC applications
+\cite{amd_mi300x_datasheet, amd_mi300x_platform_datasheet}. However, the
+commercialisation challenge is wider than the product specification.
+Competitors such as NVIDIA and Intel also target AI acceleration, meaning
+that adoption depends on performance, availability, software maturity,
+price, customer confidence, and ecosystem compatibility
+\cite{nvidia_h100_datasheet, intel_gaudi3_whitepaper}.
 
-    An example code listing is given in \autoref{code:example}. See \url{https://www.overleaf.com/learn/latex/Code_listing} for more examples of how to display code. Code in the body of the text can be included as \lstinline{for} or \lstinline{while} or \lstinline{main}.
+\subsection{Sustainability Pressures in Semiconductor and Data-Centre Technology}
 
-    \begin{lstlisting}[language=Python, caption={My code example}, label={code:example}]
-import numpy as np
-    
-def my_filter(in,f_obj):
-    y = filter(f_obj,in)
-    
-    return y
-    \end{lstlisting}
-  
-  \subsection{Summary}
-    \lipsum[6] % adds dummy text to fill up the example
-  
+The sustainability of AI accelerators must be considered across the whole
+product lifecycle rather than only during operation. Advanced semiconductor
+products require resource-intensive manufacturing processes, including raw
+material extraction, wafer fabrication, advanced packaging, testing, and
+global logistics. Semiconductor manufacturing has been identified as
+energy, water, chemical, and material-intensive, meaning that
+environmental impacts arise before the accelerator is deployed in a data
+centre \cite{ruberti2023chip_manufacturing_environmental_impacts,
+kuo2022nanoscale_semiconductor_lca}. This is particularly relevant for
+products such as the AMD Instinct MI300X because high-performance
+accelerators rely on advanced fabrication, high-bandwidth memory, complex
+packaging, and strict quality control.
+
+During the use phase, the main sustainability pressure is electricity
+consumption in data centres. AI and high-performance computing workloads
+require large amounts of parallel processing, cooling, and supporting
+infrastructure. Although more efficient accelerators can reduce energy use
+per workload, total electricity demand may still increase if AI adoption
+grows faster than efficiency improvements. The International Energy Agency
+estimates that global data-centre electricity consumption was around
+415~TWh in 2024 and projects this to rise to around 945~TWh by 2030 in its
+Base Case \cite{iea_energy_ai_2025}. This makes accelerator efficiency a
+commercial, environmental, and infrastructure issue, rather than a purely
+technical design target.
+
+End-of-life impacts are also important because data-centre accelerators
+form part of wider electronic waste streams. Short hardware replacement
+cycles, complex material combinations, and limited recovery processes can
+make reuse and recycling difficult. Circular-economy approaches, including
+repair, reuse, responsible recycling, and material recovery, are therefore
+relevant when assessing the long-term sustainability of commercial
+semiconductor products \cite{he2024circular_economy_electronics}.
+Figure~\ref{fig:semiconductor-waste} summarises the main lifecycle waste
+and environmental pressure points associated with advanced semiconductor
+accelerators.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Semiconductor_Waste_Lifecycle.pdf}
+    \caption{Lifecycle waste and environmental pressure points for
+    advanced semiconductor accelerators, based on semiconductor
+    manufacturing LCA, chip-sector environmental impact, and e-waste
+    circular-economy literature
+    \cite{kuo2022nanoscale_semiconductor_lca,
+    ruberti2023chip_manufacturing_environmental_impacts,
+    he2024circular_economy_electronics}.}
+    \label{fig:semiconductor-waste}
+\end{figure}
+
+These pressures show why commercial technology development cannot be
+assessed only through performance, revenue growth, or market share. For AI
+accelerators, sustainability depends on balancing economic value, social
+benefit, and environmental impact across production, use, and end-of-use.
+This lifecycle perspective provides the basis for the triple-bottom-line
+analysis of the MI300X later in this report.
+
+\subsection{AMD's Position Within This Literature}
+
+The literature suggests that AMD's MI300X should be assessed as both an
+engineering product and a commercial technology. The product responds to a
+fast-growing AI and HPC market, but its success depends on more than
+technical performance. It must also compete within a concentrated
+accelerator market, support customers through software and platform
+integration, manage supply-chain and security risks, and demonstrate
+credible sustainability management. Therefore, the MI300X provides a
+suitable case for analysing how commercial technology development connects
+engineering design, market competition, stakeholder value, and lifecycle
+sustainability.
   
   
 %%%%%%%%%%%%%%%%%% METHODS %%%%%%%%%%%%%%%%%%
-\section{Methods} \label{sec:methods}
+\section{Product/Service/Process}
 
-  \subsection{Introduction}
-    \lipsum[1] % adds dummy text to fill up the example
-  
-  \subsection{Content} \label{sec:content}
-    \subsubsection{Introduction}
-      \lipsum[1] % adds dummy text to fill up the example
-	
-    \subsubsection{Detail}
-      \lipsum[7-11] % adds dummy text to fill up the example
-    
-    \subsubsection{More detail}
-      \lipsum[1-3] % adds dummy text to fill up the example
-	
-    \subsubsection{Summary}
-      \lipsum[1] % adds dummy text to fill up the example
-  
-  \subsection{Summary}
-    \lipsum[6] % adds dummy text to fill up the example
+\subsection{Product Overview and Technology Readiness}
+
+The product selected for analysis is the AMD Instinct MI300X accelerator.
+The MI300X is a commercial data-centre accelerator designed for generative
+AI and high-performance computing (HPC) workloads
+\cite{amd_mi300x_product}. It forms part of AMD's Instinct accelerator
+portfolio and is based on the AMD CDNA~3 architecture
+\cite{amd_mi300x_datasheet}. Unlike consumer graphics products, the MI300X
+is intended for server and data-centre deployment, where performance,
+memory capacity, energy efficiency, reliability, and software support are
+critical commercial requirements.
+
+The MI300X is suitable for this coursework because it is already
+commercialised and therefore has a high technology readiness level. It can
+be interpreted as TRL~9 because the product is available in the market and
+is deployed through commercial data-centre platforms and partners. Its
+technical positioning is supported by 192~GB of HBM3 memory and
+5.3~TB/s of peak local memory bandwidth, which are important for
+memory-intensive AI and HPC workloads
+\cite{amd_mi300x_datasheet, amd_mi300x_platform_datasheet}. These features
+make the MI300X a focused example of commercial technology development in
+a market where technical capability must be connected to customer value,
+supply-chain delivery, and sustainability pressures.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{MI300X_Product.pdf}
+    \caption{AMD Instinct MI300X accelerator selected for commercial
+    technology development analysis \cite{amd_mi300x_product}.}
+    \label{fig:mi300x-product}
+\end{figure}
+
+\subsection{Intellectual Property and Product Ownership}
+
+The MI300X is owned and commercialised by AMD. The product reflects AMD's
+intellectual property in accelerator architecture, chiplet-based design,
+platform integration, and supporting software. However, commercialisation
+also depends on wider ecosystem partners, including semiconductor
+manufacturing, memory supply, server original equipment manufacturers, and
+cloud or enterprise customers. This means that the commercial value of the
+MI300X is not created by AMD's chip design alone, but by the ability to
+turn that design into a reliable, scalable, and supported data-centre
+platform.
+
+\subsection{Business Model Canvas}
+
+The Business Model Canvas in Table~\ref{tab:mi300x-bmc} summarises how the
+MI300X creates and captures value as a commercial technology. The value
+proposition is centred on high-performance AI and HPC acceleration, while
+the main customer segments include cloud providers, hyperscale data-centre
+operators, enterprise AI users, and research or supercomputing
+organisations. The model also shows that partnerships are central to
+commercialisation, because advanced accelerators depend on foundry
+capacity, high-bandwidth memory suppliers, OEM server platforms, software
+support, and customer integration.
 
 
+\subsection{Competitor Positioning}
 
+The MI300X competes in a concentrated AI accelerator market where NVIDIA
+and Intel are key competitors. NVIDIA's H100 is a major competing product,
+supported by NVIDIA's established CUDA software ecosystem and strong
+position in AI training and inference \cite{nvidia_h100_datasheet}. Intel's
+Gaudi~3 also targets AI training and inference workloads, offering another
+alternative for data-centre customers \cite{intel_gaudi3_whitepaper}. The
+MI300X's main competitive advantage is its combination of high memory
+capacity, high memory bandwidth, and AMD's positioning as an alternative
+supplier in a market where customers may want to reduce dependence on a
+single accelerator ecosystem.
+
+\begin{table}[htb]
+    \centering
+    \caption{Selected competitor comparison for data-centre AI
+    accelerators.}
+    \label{tab:competitor-comparison}
+    \begin{tabular}{p{0.22\textwidth} p{0.18\textwidth} p{0.28\textwidth} p{0.22\textwidth}}
+        \hline
+        Product & Company & Main positioning & Commercial implication \\
+        \hline
+        Instinct MI300X &
+        AMD &
+        Generative AI and HPC accelerator with large HBM3 memory capacity. &
+        Offers AMD a route into high-growth AI data-centre markets. \\
+
+        H100 Tensor Core GPU &
+        NVIDIA &
+        AI and HPC accelerator supported by a mature CUDA ecosystem. &
+        Strong incumbent position increases AMD's adoption challenge. \\
+
+        Gaudi 3 &
+        Intel &
+        AI accelerator targeted at training and inference workloads. &
+        Adds price and platform competition in AI infrastructure. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Stakeholders}
+
+The first key stakeholder is AMD, because the MI300X supports the company's
+strategic expansion in data-centre AI acceleration. The second stakeholder
+group is data-centre and cloud customers, who require performance,
+reliability, software support, availability, and competitive total cost of
+ownership. The third group is end users of AI and HPC services, including
+researchers, businesses, and public-sector users who benefit from increased
+computing capability. The fourth group is AMD's supply-chain partners,
+including manufacturing, packaging, memory, and server platform partners,
+because the product depends on complex global semiconductor supply chains.
+The fifth stakeholder group is wider society and regulators, since AI
+accelerators affect energy demand, environmental impact, digital
+infrastructure, cybersecurity, and responsible AI deployment.
+
+The stakeholder weighting shown in Figure~\ref{fig:stakeholder-pie} is
+an analytical estimate based on the commercial, operational, and societal
+relevance of each group to the MI300X rather than a directly measured
+dataset.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Stakeholder_Pie.pdf}
+    \caption{Illustrative stakeholder importance weighting for the AMD
+    Instinct MI300X accelerator. The weightings are interpretive rather
+    than directly measured.}
+    \label{fig:stakeholder-pie}
+\end{figure}
 %%%%%%%%%%%%%%%%%% RESULTS %%%%%%%%%%%%%%%%%%
-\section{Results and discussion} \label{sec:results}
+\section{Analysis}
 
-  \subsection{Introduction}
-    \lipsum[1] % adds dummy text to fill up the example
-  
-  \subsection{Content}
-    \subsubsection{Introduction}
-	\lipsum[1] % adds dummy text to fill up the example
-	
-	\subsubsection{Detail}
-        \lipsum[7-11] % adds dummy text to fill up the example
-    
-	\subsubsection{More detail}
-	\lipsum[1-3] % adds dummy text to fill up the example
-	
-	\subsubsection{Summary}
-	\lipsum[1] % adds dummy text to fill up the example
-  
-  \subsection{Summary}
-    \lipsum[6] % adds dummy text to fill up the example
+\subsection{Design Criteria}
 
+The technical design criteria for the AMD Instinct MI300X are shaped by
+the requirements of AI and high-performance computing workloads. The
+accelerator must provide high parallel processing capability, large memory
+capacity, high memory bandwidth, reliable thermal behaviour, and stable
+operation in data-centre environments. The MI300X's 192~GB HBM3 memory and
+5.3~TB/s peak local memory bandwidth support its positioning for
+memory-intensive generative AI and HPC workloads
+\cite{amd_mi300x_datasheet, amd_mi300x_platform_datasheet}. However,
+technical performance alone is insufficient, because customers also require
+software compatibility, platform integration, system reliability, and
+ongoing support.
 
+The economic design criteria are linked to total cost of ownership rather
+than product price alone. Data-centre customers are likely to assess the
+MI300X through performance per workload, energy efficiency, availability,
+software migration cost, and the ability to reduce dependence on a single
+supplier. This is commercially important because AMD's Data Center segment
+grew significantly in 2024, partly due to increased AMD Instinct GPU sales
+\cite{amd_2024_annual_report, amd_2024_financial_results}. Therefore, the
+economic value of the MI300X depends on whether it can provide a credible
+alternative to competing accelerators while maintaining strong customer
+confidence and supply availability.
 
+The social design criteria relate to the wider impact of AI and HPC
+deployment. The MI300X can support beneficial applications such as
+scientific research, medical modelling, engineering simulation, and
+enterprise AI services. However, AI infrastructure also raises concerns
+about unequal access to computing resources, workforce disruption,
+responsible AI use, and the social impacts of global semiconductor supply
+chains. For this reason, the product's social value depends not only on
+technical capability, but also on how AMD and its customers support
+responsible deployment, supply-chain standards, and stakeholder trust.
+
+The environmental design criteria are associated with both manufacturing
+and operation. Advanced semiconductor products involve energy, water,
+chemical, and material impacts during production
+\cite{ruberti2023chip_manufacturing_environmental_impacts,
+kuo2022nanoscale_semiconductor_lca}. During use, data-centre electricity
+demand is a major sustainability pressure, with the IEA projecting
+substantial growth in global data-centre energy consumption by 2030
+\cite{iea_energy_ai_2025}. Therefore, the MI300X should be assessed not
+only by peak performance, but also by energy efficiency, product lifetime,
+thermal efficiency, repairability, and responsible end-of-life management.
+
+\subsection{Triple Bottom Line Impact}
+
+Table~\ref{tab:tbl-mi300x} analyses the MI300X across production, use, and
+end-of-use stages using the triple bottom line approach. This lifecycle
+perspective is important because the sustainability of an AI accelerator is
+not determined only by its performance in operation, but also by the
+resources required to manufacture it and the impacts created when it is
+replaced or disposed of.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Triple bottom line impacts of the AMD Instinct MI300X
+    accelerator.}
+    \label{tab:tbl-mi300x}
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{4pt}
+
+    \begin{tabular}{|p{0.15\textwidth}|p{0.26\textwidth}|p{0.26\textwidth}|p{0.26\textwidth}|}
+        \hline
+        \textbf{AMD} &
+        \textbf{Economic impact} &
+        \textbf{Social impact} &
+        \textbf{Environmental impact} \\
+        \hline
+
+        \textbf{Production} &
+        \begin{itemize}
+            \item Creates value through advanced semiconductor design,
+            manufacturing and skilled engineering work.
+            \item Depends on costly fabrication, advanced packaging,
+            HBM supply and global logistics.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Supports high-skilled employment and supplier ecosystems.
+            \item Requires labour standards, supplier monitoring and
+            responsible sourcing across the supply chain.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Wafer fabrication and packaging can be energy-, water-,
+            chemical- and material-intensive.
+            \item Environmental impacts occur before data-centre deployment
+            \cite{ruberti2023chip_manufacturing_environmental_impacts,
+            kuo2022nanoscale_semiconductor_lca}.
+        \end{itemize}
+        \\
+        \hline
+
+        \textbf{Use} &
+        \begin{itemize}
+            \item Enables revenue-generating AI training, inference, HPC,
+            cloud services and scientific computing.
+            \item Customers may benefit if performance per workload and
+            energy efficiency reduce operating costs.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Supports research, healthcare modelling, engineering
+            simulation and productivity tools.
+            \item AI deployment may raise concerns about fairness, access,
+            employment impacts and responsible use.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Electricity demand in data centres is the main use-phase
+            environmental impact.
+            \item Efficiency is important, although total demand may still
+            rise if AI adoption grows quickly \cite{iea_energy_ai_2025}.
+        \end{itemize}
+        \\
+        \hline
+
+        \textbf{End of use} &
+        \begin{itemize}
+            \item Resale, reuse, component recovery or recycling may retain
+            some economic value.
+            \item Poor end-of-life planning can increase replacement costs
+            and reduce material value.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item Responsible recycling can reduce harm to communities
+            involved in waste processing.
+            \item Poor disposal may contribute to unsafe informal e-waste
+            handling and social harm.
+        \end{itemize}
+        &
+        \begin{itemize}
+            \item End-of-use impacts include e-waste, material loss and
+            recycling limitations.
+            \item Repair, reuse, recycling and material recovery can reduce
+            these impacts \cite{he2024circular_economy_electronics}.
+        \end{itemize}
+        \\
+        \hline
+    \end{tabular}
+
+    \normalsize
+\end{table}
+
+\subsection{Market Risks and Mitigation}
+
+A major commercial risk for the MI300X is market adoption. NVIDIA has a
+strong position in AI acceleration, supported by a mature CUDA software
+ecosystem and established customer relationships
+\cite{nvidia_h100_datasheet}. Even if AMD offers competitive hardware,
+customers may be reluctant to move workloads if software migration,
+developer support, or platform validation creates additional cost. AMD can
+mitigate this risk by continuing to improve ROCm support, working closely
+with cloud and OEM partners, and providing strong documentation,
+optimisation tools, and customer engineering support.
+
+A second risk is supply-chain constraint. Advanced accelerators depend on
+foundry capacity, high-bandwidth memory, packaging, testing, and global
+logistics. Any disruption in these areas could restrict availability,
+increase costs, or delay customer deployment. This risk can be mitigated
+through long-term supplier agreements, supply-chain diversification,
+inventory planning, and close coordination with packaging, memory, and
+server platform partners.
+
+A third risk is environmental and infrastructure pressure. AI accelerator
+deployment may increase data-centre electricity and cooling demand,
+especially if workload growth exceeds efficiency improvements. This could
+affect customer operating costs and increase scrutiny from regulators,
+investors, and the public. Mitigation should include improving performance
+per watt, supporting efficient system design, encouraging renewable energy
+procurement by data-centre operators, and reporting lifecycle impacts more
+transparently.
+
+A fourth risk is security. AI accelerators are deployed in data-centre and
+cloud environments where firmware, drivers, software libraries, supply
+chains, and customer workloads can create vulnerabilities. A security
+weakness could damage customer trust, disrupt services, or expose sensitive
+data. AMD can mitigate this risk through secure development processes,
+firmware signing, vulnerability disclosure programmes, supply-chain
+security controls, regular patching, and close communication with data-
+centre customers.
+
+Overall, the MI300X has strong commercial potential because it addresses a
+growing AI and HPC market. However, long-term success depends on more than
+hardware performance. AMD must manage software adoption, supply-chain
+resilience, environmental pressure, and security risk while demonstrating
+that the product delivers value across economic, social, and environmental
+criteria.
 %%%%%%%%%%%%%%%%%% CONCLUSIONS %%%%%%%%%%%%%%%%%%
-\section{Conclusions and future work} % edit subsection heading as appropriate
-    \subsection{Conclusions}
-	\lipsum[1]
-	
-	\subsection{Future work}
-    \lipsum[1-2] \cite{ref:jCAS10,ref:jCAS09,ref:jCAS09a} \lipsum[3-5]
+\section{Concluding Remarks}
 
+\subsection{Conclusion}
 
+This report has assessed the AMD Instinct MI300X accelerator as a
+commercial technology within the changing AI semiconductor market. The
+analysis shows that the MI300X is a commercially important product because
+it responds directly to growing demand for artificial intelligence,
+high-performance computing, and data-centre acceleration. Its high memory
+capacity, bandwidth, and data-centre positioning make it a credible product
+in a market where customers require not only performance, but also
+reliability, software support, and manageable total cost of ownership.
 
+However, the report has also shown that the commercial success of the
+MI300X depends on more than technical capability alone. Its long-term
+position is shaped by AMD's ability to support a strong software ecosystem,
+maintain supply-chain resilience, manage environmental pressures, and offer
+a credible alternative to established competitors such as NVIDIA and Intel.
+This means that the MI300X should be understood not simply as an advanced
+accelerator, but as a product whose success depends on the wider business
+model, stakeholder relationships, and responsible lifecycle management
+surrounding it.
+
+From a sustainability perspective, the MI300X presents both opportunities
+and challenges. It can support valuable applications in research,
+engineering, healthcare modelling, and enterprise AI, but it is also linked
+to environmental pressures associated with semiconductor manufacturing,
+data-centre electricity demand, and end-of-life electronic waste. The
+analysis therefore suggests that quality management for the MI300X must
+extend beyond product performance to include energy efficiency, supply-chain
+responsibility, security, and continuous improvement.
+
+Overall, the AMD Instinct MI300X represents a strong example of commercial
+technology development because it combines advanced engineering design with
+clear market relevance. Its future success will depend on AMD's ability to
+balance technical innovation with ecosystem development, commercial
+competitiveness, and sustainable operation in a rapidly evolving
+engineering business environment.
+
+\subsection{Reflection}
+
+Completing this report has strengthened my understanding of how commercial
+technology development extends beyond technical specification. Before
+undertaking this analysis, I would have mainly viewed an AI accelerator in
+terms of performance characteristics such as memory capacity, bandwidth, and
+compute capability. This coursework has shown that a successful engineering
+product must also create stakeholder value, operate within a viable
+business model, and respond to sustainability and security challenges.
+
+The choice of AMD was especially relevant to me because I will shortly be
+joining the company. This made the report more meaningful, as it encouraged
+me to examine AMD not only as a future employer, but as an engineering
+organisation operating within complex commercial, environmental, and social
+constraints. As a result, the coursework has improved my understanding of
+how engineering decisions connect with business strategy, product adoption,
+responsible innovation, and long-term sustainability.
 %%%%%%%%%%%%%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%
 %\clearpage % uncomment to start on a new page if wanted
 \printbibliography[title={References},heading=bibintoc] % a single list of references for the whole thesis
@@ -338,11 +744,6 @@ def my_filter(in,f_obj):
 
 %%%%%%%%%%%%%%%%%% APPENDICES %%%%%%%%%%%%%%%%%%
 \begin{uomappendix} 
-    \section{Project outline}
-    Project outline as submitted at the start of the project is a required appendix. Put here. 
-    
-    \section{Risk assessment}
-    Risk assessment is a required appendix. Put here.
     
     %\subsection{Other appendices as necessary}
 \end{uomappendix}

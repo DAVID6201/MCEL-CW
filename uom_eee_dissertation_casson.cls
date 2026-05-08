@@ -143,13 +143,16 @@
 \def\course#1{\gdef\@course{#1}}
 \def\studentid#1{\gdef\@studentid{#1}}
 \def\submitdate#1{\gdef\@submitdate{#1}}
+\def\scope#1{\gdef\@scope{#1}}
+\def\challenge#1{\gdef\@challenge{#1}}
 \newcommand{\titletext}[1]
 {
-  \ifthenelse{\equal{#1}{msc}}{A dissertation submitted to The University of Manchester for the degree of\ \linebreak \textbf{Master of Science in \@course}\ \linebreak in the Faculty of \@faculty}{}
-  \ifthenelse{\equal{#1}{beng}}{A dissertation submitted to The University of Manchester for the degree of\ \linebreak \textbf{Bachelor of Engineering in \@course}\ \linebreak in the Faculty of \@faculty}{}
+  {MCEL30102 Commercial Technology Development Summative Coursework}\\
 }
 \newcommand{\submissiontext}{\textbf{Year of submission}\ \linebreak \@submitdate}
 \newcommand{\authortext}{\textbf{Student ID}\ \linebreak \@studentid}
+\newcommand{\scopetext}{\textbf{Location}\ \linebreak \@scope}
+\newcommand{\challengetext}{\textbf{Challenge}\ \linebreak \@challenge}
 \def\maketitle{
   \begin{titlepage}
     \hypertarget{TitlePage}{}
@@ -164,16 +167,37 @@
     \end{tikzpicture}
 
     \begin{center}
-      \vspace*{\fill}
-      {\Large \bf \@title}
-      \vskip 2cm
-      \titletext{\reportyear}
-      \vskip 2cm
+      \vspace*{2cm}
+
+      {\Large \textbf{\@title}}
+
+      \vspace{0.5cm}
+
+      \textbf{\titletext{\reportyear}}
+      \vspace{1cm}
+
+      \includegraphics[width=0.28\textwidth]{AMDLogo.pdf}
+
+      \vspace{0.5cm}
+
+      \scopetext
+
+      \vspace{0.5cm}
+
+      \challengetext
+
+      \vspace{1cm}
+
       \submissiontext
-      \vskip 2cm
+
+      \vspace{1cm}
+
       \authortext
-      \vskip 2cm
+
+      \vspace{1.5cm}
+
       \@school
+
       \vspace*{\fill}
     \end{center}
 
